@@ -106,10 +106,22 @@ namespace LMSEAPSYSTEM.DataSeeder
                 context.Departments.AddRange(departments);
                 context.SaveChanges();
 
-                // ------------------------
-                // 5. Branches
-                // ------------------------
-                var branches = new List<Branch>
+            var district = new List<District>
+            {
+                new District { Name = "Head Office" },
+                new District { Name = "Branch A"},
+                new District { Name = "Branch B" }
+            };
+            var cluster = new List<Cluster>
+            {
+                new Cluster { Name = "Head Office" },
+                new Cluster { Name = "Branch A"},
+                new Cluster { Name = "Branch B"}
+            };
+            // ------------------------
+            // 5. Branches
+            // ------------------------
+            var branches = new List<Branch>
             {
                 new Branch { Name = "Head Office", Location = "Addis Ababa" },
                 new Branch { Name = "Branch A", Location = "Bahir Dar" },

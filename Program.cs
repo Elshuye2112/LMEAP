@@ -11,7 +11,7 @@ builder.Services.AddScoped<ICurrentUserService,CurrentUserService>();
 builder.Services.AddDbContext<LMSEAPDbContext>((provider, options) =>
 {
     var currentUser = provider.GetRequiredService<ICurrentUserService>();
-    options.UseSqlServer(builder.Configuration.GetConnectionString("LMSEAPSystemConnectionString"));
+    options.UseSqlServer(builder.Configuration.GetConnectionString("LMSEAPConnectionString"));
 });
 builder.Services.AddControllersWithViews();
 

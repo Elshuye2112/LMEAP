@@ -11,9 +11,8 @@ namespace LMSEAPSYSTEM.Factory
         {
             var optionsBuilder = new DbContextOptionsBuilder<LMSEAPDbContext>();
 
-            optionsBuilder.UseSqlServer("Server=HQITHLPDLAP128;Database=LMSEAPSystemDb;User ID=sa;Password=abc@123;TrustServerCertificate=True;"
+            optionsBuilder.UseSqlServer("Server=HQITHLPDLAP128;Database=LMSEAPProjectDb;User ID=sa;Password=abc@123;TrustServerCertificate=True;"
 );
-
             // Provide a fake CurrentUserService for design-time
             return new LMSEAPDbContext(optionsBuilder.Options, new DesignTimeCurrentUserService());
         }

@@ -90,7 +90,9 @@ namespace LMSEAPSYSTEM.Models.ApplicationContext
         public DbSet<TrainingParticipant> TrainingParticipants { get; set; }
         public DbSet<TrainingProgram> TrainingPrograms { get; set; }
         public DbSet<AuditLog> AuditLogs { get; set; }
-                // -------------------- OnModelCreating --------------------
+        public DbSet<District> Districts { get; set; }
+        public DbSet<Cluster> Clusters { get; set; }    
+        // -------------------- OnModelCreating --------------------
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -170,6 +172,13 @@ namespace LMSEAPSYSTEM.Models.ApplicationContext
             modelBuilder.Entity<Branch>()
                 .HasMany(b => b.Employees)
                 .WithOne(e => e.Branch);
+            modelBuilder.Entity<Branch>()
+                .HasOne(b => b.Cluster);
+
+            modelBuilder.Entity<Cluster>()
+                .HasOne(b => b.District);
+                
+       
         }
     }
 }

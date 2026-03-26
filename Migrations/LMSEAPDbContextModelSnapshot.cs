@@ -74,6 +74,9 @@ namespace LMSEAPSYSTEM.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BranchId"));
 
+                    b.Property<int>("ClusterId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Location")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -84,7 +87,31 @@ namespace LMSEAPSYSTEM.Migrations
 
                     b.HasKey("BranchId");
 
+                    b.HasIndex("ClusterId");
+
                     b.ToTable("Branches");
+                });
+
+            modelBuilder.Entity("LMSEAPSYSTEM.Models.Departments_and_Branches.Cluster", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("DistrictId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DistrictId");
+
+                    b.ToTable("Clusters");
                 });
 
             modelBuilder.Entity("LMSEAPSYSTEM.Models.Departments_and_Branches.Department", b =>
@@ -102,6 +129,23 @@ namespace LMSEAPSYSTEM.Migrations
                     b.HasKey("DepartmentId");
 
                     b.ToTable("Departments");
+                });
+
+            modelBuilder.Entity("LMSEAPSYSTEM.Models.Departments_and_Branches.District", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Districts");
                 });
 
             modelBuilder.Entity("LMSEAPSYSTEM.Models.EAP_Module.AcademicPerformance", b =>
@@ -434,6 +478,28 @@ namespace LMSEAPSYSTEM.Migrations
                     b.HasKey("TrainingProgramId");
 
                     b.ToTable("TrainingPrograms");
+                });
+
+            modelBuilder.Entity("LMSEAPSYSTEM.Models.Departments_and_Branches.Branch", b =>
+                {
+                    b.HasOne("LMSEAPSYSTEM.Models.Departments_and_Branches.Cluster", "Cluster")
+                        .WithMany()
+                        .HasForeignKey("ClusterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cluster");
+                });
+
+            modelBuilder.Entity("LMSEAPSYSTEM.Models.Departments_and_Branches.Cluster", b =>
+                {
+                    b.HasOne("LMSEAPSYSTEM.Models.Departments_and_Branches.District", "District")
+                        .WithMany()
+                        .HasForeignKey("DistrictId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("District");
                 });
 
             modelBuilder.Entity("LMSEAPSYSTEM.Models.EAP_Module.AcademicPerformance", b =>
